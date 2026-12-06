@@ -16,30 +16,10 @@
  */
 
 plugins {
-    alias(libs.plugins.jcommon)
-    alias(libs.plugins.aggregated.javadoc)
-    alias(libs.plugins.mavenPublication)
     alias(libs.plugins.mavenCentralPortal)
+    // Applied in the modules: loaded here once, so that the modules share the plugin classes (and Spotless' build service)
+    alias(libs.plugins.javaLib) apply false
+    alias(libs.plugins.jcommon) apply false
 }
 
-jcommon {
-    javaVersion = JavaVersion.VERSION_21
-
-    setupJUnit(libs.junit.bom)
-
-    commonDependencies {
-        compileOnlyApi(libs.annotations)
-    }
-}
-
-aggregatedJavadoc {
-    modules = listOf("org.jetbrains.annotations", "org.junit.jupiter.api")
-}
-
-mavenPublication {
-    localRepository(mavenCentralPortal.stagingDirectory)
-    description("A library to assist functional programming in Java.")
-    apacheLicense()
-    developer("Siroshun09")
-    github("Siroshun09/jfun")
-}
+centralPortal { modules(":jfun-function", ":jfun-result", ":jfun-result-assertion") }
