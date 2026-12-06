@@ -16,10 +16,20 @@
  */
 
 plugins {
-    alias(libs.plugins.aggregated.javadoc.collector)
-    alias(libs.plugins.mavenPublication)
+    alias(libs.plugins.javaLib)
+}
+
+jdk { release = 21 }
+tests { junit(libs.junit.bom) }
+
+publication {
+    description = "A result type for Java."
+    github("Siroshun09/jfun")
+    apache2()
+    developer("Siroshun09")
 }
 
 dependencies {
+    compileOnlyApi(libs.annotations)
     testImplementation(projects.jfunResultAssertion)
 }
